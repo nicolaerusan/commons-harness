@@ -1,0 +1,12 @@
+{
+  "name": "@commons-harness/cli",
+  "version": "0.1.0",
+  "type": "module",
+  "bin": {
+    "commons-harness": "./bin/commons-harness.mjs"
+  },
+  "dependencies": {
+    "@commons-harness/core": "0.1.0"
+  }
+}
+

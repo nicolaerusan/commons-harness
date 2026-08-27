@@ -1,0 +1,34 @@
+{
+  "name": "commons-harness",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A local control plane, desktop observatory, and terminal harness for Coordination Commons.",
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace @commons-harness/desktop",
+    "cli": "node packages/cli/bin/commons-harness.mjs",
+    "dev": "concurrently -k -n web,electron -c cyan,magenta \"npm run dev:web\" \"npm run dev:electron\"",
+    "dev:electron": "wait-on http://127.0.0.1:4173 && electron apps/desktop/electron/main.mjs",
+    "dev:web": "npm run dev --workspace @commons-harness/desktop",
+    "doctor": "node packages/cli/bin/commons-harness.mjs doctor",
+    "start": "npm run dev",
+    "test": "vitest run",
+    "typecheck": "npm run typecheck --workspace @commons-harness/desktop"
+  },
+  "devDependencies": {
+    "@types/node": "26.4.0",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.5",
+    "concurrently": "10.0.5",
+    "electron": "44.0.0",
+    "typescript": "7.0.2",
+    "vite": "8.2.2",
+    "vitest": "4.1.11",
+    "wait-on": "9.1.0"
+  }
+}
+

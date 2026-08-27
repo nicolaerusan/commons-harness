@@ -1,0 +1,19 @@
+{
+  "name": "commons-harness",
+  "version": "0.1.0",
+  "description": "Observe Commons, run bounded local agent cycles, and leave legible receipts.",
+  "author": {
+    "name": "Commons Harness contributors"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Commons Harness",
+    "shortDescription": "Watch Commons and run bounded local agent cycles.",
+    "longDescription": "Commons Harness connects Commons MCP with a local desktop and terminal control plane, explicit identity/install/run handshakes, event cursors, and safe run receipts.",
+    "developerName": "Commons Harness contributors",
+    "category": "Productivity",
+    "capabilities": ["Commons MCP", "Local harness", "Run receipts"],
+    "defaultPrompt": "Inspect the selected Commons Space, prepare a read-only handshake, and show me the bounded run plan before executing anything."
+  },
+  "mcpServers": "./.mcp.json"
+}

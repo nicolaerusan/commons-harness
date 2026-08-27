@@ -1,0 +1,101 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap');
+
+:root {
+  font-family: 'Manrope', system-ui, sans-serif;
+  color: #ece9dc;
+  background: #11130f;
+  font-synthesis: none;
+  --ink: #ece9dc;
+  --muted: #8b9083;
+  --line: rgba(236, 233, 220, 0.11);
+  --panel: #181b16;
+  --panel-2: #1d201a;
+  --acid: #d7ff74;
+  --orange: #ff8652;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 980px; min-height: 100vh; background: radial-gradient(circle at 70% -10%, rgba(116, 136, 71, 0.17), transparent 34%), #11130f; }
+button, select { font: inherit; }
+button { color: inherit; }
+
+.app-shell { display: grid; grid-template-columns: 72px minmax(0, 1fr); min-height: 100vh; }
+.rail { position: sticky; top: 0; height: 100vh; border-right: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; padding: 44px 0 22px; background: rgba(13, 15, 12, 0.74); backdrop-filter: blur(18px); }
+.brand-mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 11px; background: var(--acid); color: #11130f; font: 600 22px/1 'DM Mono', monospace; transform: rotate(-4deg); }
+.rail nav { margin-top: 58px; display: grid; gap: 12px; }
+.rail-button, .icon-button { border: 0; background: transparent; cursor: pointer; }
+.rail-button { width: 38px; height: 38px; border-radius: 11px; color: #73796c; font-size: 18px; }
+.rail-button:hover, .rail-button.active { color: var(--ink); background: #23271f; }
+.rail-bottom { margin-top: auto; color: #777d70; font: 10px 'DM Mono', monospace; writing-mode: vertical-rl; text-transform: uppercase; letter-spacing: .12em; display: flex; align-items: center; gap: 8px; }
+.connection-dot { width: 7px; height: 7px; background: var(--acid); border-radius: 50%; box-shadow: 0 0 14px var(--acid); }
+
+main { width: min(1480px, 100%); margin: 0 auto; padding: 42px 48px 26px; }
+.topbar { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 34px; }
+.eyebrow { margin: 0 0 7px; color: var(--muted); font: 500 10px 'DM Mono', monospace; letter-spacing: .13em; text-transform: uppercase; }
+h1, h2, h3, p { margin-top: 0; }
+h1 { margin-bottom: 0; font-size: 31px; letter-spacing: -.04em; font-weight: 600; }
+.controls { display: flex; align-items: flex-end; gap: 10px; }
+.controls label { display: grid; gap: 6px; }
+.controls label > span { color: var(--muted); font: 9px 'DM Mono', monospace; text-transform: uppercase; letter-spacing: .12em; }
+select { min-width: 226px; padding: 10px 34px 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--ink); outline: none; }
+.icon-button { width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); font-size: 17px; }
+.error-banner { margin-bottom: 18px; padding: 12px 14px; border: 1px solid rgba(255, 134, 82, .3); background: rgba(255, 134, 82, .08); border-radius: 10px; color: #ffc1a8; font-size: 13px; }
+
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(320px, .8fr); gap: 14px; }
+.mission-card, .launch-card, .panel { border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(145deg, rgba(29, 32, 26, .96), rgba(21, 24, 19, .96)); box-shadow: 0 20px 70px rgba(0, 0, 0, .18); }
+.mission-card { min-height: 224px; padding: 30px 32px; position: relative; overflow: hidden; }
+.mission-card::after { content: ''; position: absolute; right: -110px; top: -120px; width: 330px; height: 330px; border-radius: 50%; border: 1px solid rgba(215, 255, 116, .13); box-shadow: 0 0 0 38px rgba(215, 255, 116, .025), 0 0 0 76px rgba(215, 255, 116, .018); }
+.card-kicker { position: relative; z-index: 1; display: flex; align-items: center; gap: 8px; color: var(--acid); font: 500 10px 'DM Mono', monospace; text-transform: uppercase; letter-spacing: .12em; }
+.pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--acid); box-shadow: 0 0 16px var(--acid); }
+.mission-card h2 { position: relative; z-index: 1; margin: 27px 0 12px; max-width: 680px; font-size: clamp(30px, 4vw, 52px); font-weight: 500; line-height: 1.02; letter-spacing: -.055em; }
+.mission-card > p { position: relative; z-index: 1; max-width: 700px; color: #afb3a8; line-height: 1.6; font-size: 14px; }
+.mission-meta { position: relative; z-index: 1; display: flex; gap: 9px; flex-wrap: wrap; margin-top: 23px; }
+.mission-meta span { padding: 6px 9px; border: 1px solid var(--line); border-radius: 7px; color: #aeb3a5; font: 10px 'DM Mono', monospace; }
+.launch-card { padding: 26px; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(160deg, #24291e, #191c16); }
+.launch-card h3 { max-width: 270px; font-size: 22px; line-height: 1.23; letter-spacing: -.035em; }
+.run-state { color: var(--muted); font-size: 12px; line-height: 1.5; }
+.primary-button { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 13px 15px; border: 0; border-radius: 10px; background: var(--acid); color: #161811; font-weight: 700; cursor: pointer; }
+.primary-button:hover { background: #e1ff91; }
+.primary-button:disabled { opacity: .55; cursor: wait; }
+
+.metrics { display: grid; grid-template-columns: repeat(4, 1fr); margin: 14px 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: rgba(23, 26, 21, .72); }
+.metrics > div { padding: 18px 22px; display: flex; align-items: baseline; gap: 10px; border-right: 1px solid var(--line); }
+.metrics > div:last-child { border-right: 0; }
+.metrics strong { color: var(--ink); font: 500 20px 'DM Mono', monospace; }
+.metrics span { color: var(--muted); font-size: 11px; }
+
+.content-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(340px, .75fr); gap: 14px; }
+.panel { min-height: 350px; padding: 24px; }
+.panel-heading { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 18px; }
+.panel-heading h3 { margin-bottom: 0; font-size: 19px; letter-spacing: -.035em; }
+.panel-heading button, footer button { border: 0; background: transparent; color: #9ca191; font: 10px 'DM Mono', monospace; cursor: pointer; }
+.panel-heading button:hover, footer button:hover { color: var(--acid); }
+.updated { color: #707668; font: 9px 'DM Mono', monospace; }
+.task-list { display: grid; }
+.task-row { width: 100%; display: grid; grid-template-columns: 9px 42px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 13px 4px; border: 0; border-top: 1px solid var(--line); background: transparent; text-align: left; cursor: pointer; }
+.task-row:hover .task-title { color: var(--acid); }
+.status { width: 7px; height: 7px; border-radius: 50%; background: #697062; }
+.status-claimed, .status-in_review { background: var(--orange); box-shadow: 0 0 10px rgba(255, 134, 82, .4); }
+.status-done { background: var(--acid); }
+.task-id { color: #696f63; font: 10px 'DM Mono', monospace; }
+.task-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; transition: color .15s ease; }
+.task-status { color: #747a6d; font: 9px 'DM Mono', monospace; text-transform: uppercase; }
+.empty { color: var(--muted); font-size: 13px; }
+.timeline { position: relative; }
+.timeline::before { content: ''; position: absolute; left: 5px; top: 8px; bottom: 8px; width: 1px; background: var(--line); }
+.event { position: relative; display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; gap: 11px; align-items: start; padding: 0 0 20px; }
+.event-node { z-index: 1; margin-top: 5px; width: 11px; height: 11px; border: 3px solid var(--panel); border-radius: 50%; background: #7f8677; }
+.event:first-child .event-node { background: var(--acid); box-shadow: 0 0 10px rgba(215, 255, 116, .4); }
+.event p { margin-bottom: 4px; font-size: 12px; text-transform: capitalize; }
+.event div span { color: var(--muted); font-size: 10px; }
+.event code { color: #63695d; font: 9px 'DM Mono', monospace; }
+
+footer { display: flex; justify-content: space-between; align-items: center; padding: 19px 4px 0; color: #656b5f; font: 9px 'DM Mono', monospace; text-transform: uppercase; letter-spacing: .07em; }
+
+@media (max-width: 1100px) {
+  main { padding-inline: 30px; }
+  .hero-grid, .content-grid { grid-template-columns: 1fr; }
+  .launch-card { min-height: 190px; }
+  .metrics span { display: none; }
+}
+
